@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+backend/staticfiles/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+
+# OS / Editor
+.DS_Store
+.vscode/
