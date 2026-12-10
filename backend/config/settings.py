@@ -110,3 +110,15 @@ S3_USE_PATH_STYLE = os.environ.get("S3_USE_PATH_STYLE", "False").lower() == "tru
 MAX_UPLOAD_SIZE_BYTES = int(os.environ.get("MAX_UPLOAD_SIZE_MB", "100")) * 1024 * 1024
 PRESIGNED_URL_EXPIRY_SECONDS = int(os.environ.get("PRESIGNED_URL_EXPIRY_SECONDS", "60"))
 IP_HASH_SALT = os.environ.get("IP_HASH_SALT", "dev-salt")
+
+from corsheaders.defaults import default_headers
+
+CORS_ALLOW_HEADERS = [*default_headers, "x-manage-token"]
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
